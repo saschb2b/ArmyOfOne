@@ -3040,6 +3040,11 @@ def show_when_ready(win, extra_delay: float = 0.0, before=None) -> None:
     if before is not None:
         before()
     try:
+        # pywebview 6.x on GTK uses Gtk.Application.run() so gtk.main_level()
+        # stays 0; BrowserView.show() checks window.hidden and re-hides it
+        # unless hidden is cleared first.
+        if getattr(win, "hidden", False):
+            win.hidden = False
         win.show()
     except Exception as e:
         # never leave an invisible window behind

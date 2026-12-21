@@ -73,8 +73,15 @@ executable and remove its override.
 
 Use Python 3.10 or newer with PyGObject, GTK 3 and WebKit2GTK 4.1, plus
 `xdg-open` with Steam registered for `steam://` links. Bazzite 45 KDE
-includes these. The archive bundles the other Python packages. No root
-access, pip install or Proton prefix changes are needed to run it.
+includes these. On Arch-based distros (such as Arch Linux or CachyOS),
+install the runtime packages with:
+
+    sudo pacman -S python-gobject gtk3 webkit2gtk-4.1 wine cabextract
+
+If you are building the archive from source on Arch with
+`tools/build_linux.sh`, also install `python-pip`. The release archive
+bundles the other Python packages. No root access, pip install or Proton
+prefix changes are needed to run it.
 
 Native and Flatpak Steam libraries are detected automatically. If a game
 is missing, click the path in the app and select its install directory.
