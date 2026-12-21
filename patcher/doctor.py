@@ -11,6 +11,7 @@ anything.
 
 from dataclasses import dataclass, field
 from pathlib import Path
+import sys
 
 from patcher.engine import clean_copy, installed_on_disk
 from patcher.install_resolver import resolve_install_dir
@@ -477,9 +478,10 @@ def diagnose(game_id: str, manual_path: Path | None = None,
     if not resolution.found:
         # the resolver's message is deliberately advice-free, so the fix goes
         # here in the form this caller can actually offer
+        example = '"C:\\path\\to\\the\\game"' if sys.platform == "win32" else '"/path/to/the/game"'
         report.add(BAD, "couldn't find the game",
                    f"{resolution.error or ''}. Point at it with --path "
-                   '"C:\\path\\to\\the\\game", or pick the folder in the app')
+                   f"{example}, or pick the folder in the app")
         return report
 
     report.install_dir = resolution.install_dir

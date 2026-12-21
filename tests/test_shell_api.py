@@ -1087,3 +1087,23 @@ def test_linux_launch_uses_steam_uri(shell, monkeypatch):
     run.assert_called_once_with(["xdg-open", "steam://rungameid/292120"], check=True)
     run.side_effect = shell.subprocess.CalledProcessError(1, "xdg-open")
     assert not api.launch_game("ff13")["ok"]
+
+
+def test_show_when_ready_clears_hidden_before_show(shell, monkeypatch):
+    # pywebview 6.x on GTK uses Gtk.Application.run(), leaving gtk.main_level()
+    # at 0 so BrowserView.show() re-hides the window if window.hidden stays True
+    seen = []
+
+    class _HiddenWindow:
+        hidden = True
+
+        def evaluate_js(self, _):
+            return "ui-ready"
+
+        def show(self):
+            seen.append(self.hidden)
+
+    monkeypatch.setattr(shell.time, "sleep", lambda _: None)
+    monkeypatch.setattr(shell, "_has_console", False)
+    shell.show_when_ready(_HiddenWindow())
+    assert seen == [False]
